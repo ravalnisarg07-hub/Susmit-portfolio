@@ -1,0 +1,74 @@
+/* Project 05 — Infinite Pattern Lab. Watermark: Nisarg Raval */
+.p05 { --bg: #08090c; --fg: #ebe8de; --accent: #cdbb55; --leaf: #6f9a7c; }
+.p05 h1, .p05 h2 { margin: 12px 0; font-family: "SC Poster", Anton, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.02; }
+.p05 h1 { font-size: clamp(36px, 4.8vw, 72px); }
+.p05 h2 { font-size: clamp(34px, 5vw, 68px); }
+.p05-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 30px; padding: 40px clamp(18px, 6vw, 96px) 70px; min-height: calc(100vh - 72px); overflow: hidden; }
+.motion .p05-track { height: 290vh; }
+.motion .p05-hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 560px; }
+.p05-title { position: relative; z-index: 3; max-width: 520px; }
+.p05-title > p:not(.sc-kicker) { color: #aeb4b3; }
+.p05-lattice { position: absolute; inset: 0; perspective: 900px; pointer-events: none; opacity: .5; }
+.p05-lattice svg { position: absolute; left: 62%; top: 50%; width: min(120vmin, 1100px); aspect-ratio: 1; margin: calc(min(120vmin, 1100px) / -2) 0 0 calc(min(120vmin, 1100px) / -2); fill: none; stroke: var(--leaf); stroke-width: .25; }
+.p05-lattice svg:nth-child(2) { stroke: var(--accent); }
+.p05-lattice svg:nth-child(3) { stroke: #7d8ba8; }
+.p05-scene { position: relative; z-index: 2; justify-self: center; width: min(100%, 440px, calc((100svh - 190px) * .71)); perspective: 1400px; }
+.p05-stage { position: relative; aspect-ratio: 997 / 1402; transform-style: preserve-3d; filter: none; }
+.p05-stage::before { content: ""; position: absolute; inset: 6%; box-shadow: 0 50px 90px 30px #000; transform: translateZ(-60px); }
+.p05-whole { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.p05-whole.b { opacity: 0; }
+.motion .p05-whole { opacity: 0; }
+.p05-tiles { position: absolute; inset: 0; transform-style: preserve-3d; }
+.p05-tile { position: absolute; transform-style: preserve-3d; }
+.p05-tile i { position: absolute; inset: 0; background-repeat: no-repeat; -webkit-backface-visibility: hidden; backface-visibility: hidden; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); }
+.p05-tile i + i { transform: rotateY(180deg); }
+.p05-label { position: absolute; left: 0; right: 0; bottom: -34px; margin: 0; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--accent); }
+
+.p05-spec { padding: clamp(70px, 10vw, 150px) 0 0; }
+.p05-two { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr); gap: clamp(32px, 7vw, 100px); align-items: center; }
+.p05-spec.rev .p05-copy { order: 2; }
+.p05-copy p:not(.sc-kicker) { max-width: 46ch; color: #b4bab8; }
+.p05-copy .p05-hint { font-size: 12px; border-left: 2px solid var(--leaf); padding-left: 12px; }
+.p05-rig { perspective: 1500px; justify-self: center; width: min(100%, 460px); }
+.p05-sheet { position: relative; margin: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .25s ease-out; box-shadow: 0 40px 80px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); }
+.p05-sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at var(--mx, 30%) var(--my, 15%), rgba(255, 245, 210, .2), transparent 45%); mix-blend-mode: screen; }
+.p05-sheet img { width: 100%; }
+.p05-spot { position: absolute; z-index: 3; width: 44px; height: 44px; margin: -22px; padding: 0; border: 0; background: none; transform: translateZ(30px); cursor: pointer; }
+.p05-spot > span { display: grid; place-items: center; width: 28px; height: 28px; margin: 8px; border-radius: 50%; background: #0b0c0f; color: var(--accent); border: 1.5px solid var(--accent); font-weight: 700; transition: transform .25s; }
+.p05-spot em { position: absolute; left: 50%; bottom: 40px; width: 210px; padding: 7px; background: #111318; border: 1px solid rgba(255, 255, 255, .16); font-size: 11px; font-style: normal; box-shadow: 0 26px 44px rgba(0, 0, 0, .7); opacity: 0; visibility: hidden; transform: translate(-50%, 14px) scale(.8); transform-origin: bottom; transition: .3s; pointer-events: none; }
+.p05-spot em img { width: 100%; margin-bottom: 6px; }
+.p05-spot:hover em, .p05-spot:focus-visible em, .p05-spot.on em { opacity: 1; visibility: visible; transform: translate(-50%, 0) scale(1); }
+.p05-spot:hover > span, .p05-spot.on > span { transform: rotate(135deg); }
+.p05-spot.on, .p05-spot:hover, .p05-spot:focus-visible { z-index: 5; }
+.p05-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 2vw, 24px); margin: 18px 0 0; padding: 0; list-style: none; perspective: 1000px; }
+.p05 .sc-wrap > .sc-kicker { margin-top: 60px; }
+.p05-steps li { display: grid; justify-items: center; align-content: end; gap: 8px; padding: 22px 8px; background: #101115; border-top: 2px solid var(--leaf); text-align: center; }
+.p05-steps img { height: clamp(90px, 16vw, 190px); width: 100%; object-fit: contain; mix-blend-mode: lighten; }
+.p05-steps b { color: var(--accent); font-size: 11px; letter-spacing: .2em; }
+.p05-steps span { font-size: 12px; }
+
+.p05-tunnel { padding: 110px 18px 0; text-align: center; }
+.p05-space { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 1180px; margin: 30px auto 0; }
+.p05-space figure { margin: 0; }
+.p05-space img { width: 100%; }
+.motion .p05-deep { height: 340vh; }
+.motion .p05-tunnel { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; perspective: 800px; }
+.motion .p05-deeptitle { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); }
+.motion .p05-space { display: block; position: absolute; inset: 0; max-width: none; margin: 0; transform-style: preserve-3d; }
+.motion .p05-space figure { position: absolute; left: 50%; top: 50%; width: min(34vw, 390px); padding: 8px; background: #efece3; box-shadow: 0 30px 60px rgba(0, 0, 0, .7); will-change: transform, opacity; }
+
+@media (max-width: 800px) {
+  .p05-hero { grid-template-columns: 1fr; align-content: start; justify-items: center; gap: 22px; padding: 24px 18px 60px; }
+  .p05-title { text-align: center; }
+  .p05-title .sc-tags { justify-content: center; }
+  .p05-title > p:not(.sc-kicker) { font-size: 13px; margin: 8px 0; }
+  .p05-title .sc-tags { margin-top: 8px; }
+  .p05 h1 { font-size: clamp(28px, 8.4vw, 44px); }
+  .p05-scene { width: min(72vw, calc((100svh - 390px) * .71)); min-width: 190px; }
+  .p05-lattice svg { left: 50%; top: 68%; }
+  .p05-two { grid-template-columns: 1fr; }
+  .p05-spec.rev .p05-copy { order: 0; }
+  .p05-steps span { font-size: 10px; }
+  .p05-spot em { width: 160px; }
+  .motion .p05-space figure { width: 58vw; }
+}

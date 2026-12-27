@@ -1,0 +1,7 @@
+Project 07 - KONAKSH Typeface (no build step; plain HTML/CSS/JS + local GSAP/ScrollTrigger in assets/vendor).
+Sources: board (16 cards) and poster supplied as reference images; documentation images from Explorations.zip and Illustrator_font_work.zip.
+- card-01..16.webp are the 16 tiles sliced from the supplied 4x4 board image; the same files are used in the story cards and in the assembled board.
+- poster.webp / poster-lg.webp: supplied final poster (resized only). wordmark.webp: crop of the poster title.
+- Duplicate "Screenshot 2026-11-24 180236 - Copy" is byte-identical to the original and is used once.
+- Card text is taken from the cards; card 2, 3, 7, 11, 12, 16 captions describe what is shown.
+- No KONAKSH font file was supplied, so there is no type tester.

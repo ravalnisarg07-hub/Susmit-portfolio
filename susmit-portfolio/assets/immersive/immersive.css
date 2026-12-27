@@ -1,0 +1,24 @@
+/* Shared layer for project pages 17-19: backgrounds, reveals, tilt. Sits on top of showcase.css.
+   Everything is visible by default; hidden or pinned states are only applied by script or under html.motion. */
+body { isolation: isolate; }
+main, .sc-header, .sc-footer { position: relative; }
+.ix-bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.ix-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ix-blob { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; background: radial-gradient(closest-side, var(--c), transparent); animation: ix-drift var(--t, 22s) ease-in-out infinite alternate; will-change: transform; }
+@keyframes ix-drift { from { transform: translate3d(-8%, -6%, 0) scale(1); } to { transform: translate3d(14%, 12%, 0) scale(1.2); } }
+.ix-h1 { margin: 14px 0 20px; font: 600 clamp(46px, 7.2vw, 108px)/.95 "SC Serif", Georgia, serif; letter-spacing: -.02em; }
+.ix-h2 { margin: 10px 0 0; font: 600 clamp(32px, 4.6vw, 64px)/1.02 "SC Serif", Georgia, serif; }
+.ix-word { display: inline-block; }
+.ix-lede { max-width: 46ch; margin: 0; opacity: .85; }
+.ix-head { width: min(100% - 36px, 1180px); margin: 0 auto 48px; }
+.ix-head p:last-child:not(.sc-kicker) { max-width: 52ch; opacity: .8; }
+.ix-sec { padding: clamp(70px, 11vw, 150px) 0; }
+.ix-tilt { display: block; position: relative; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out, box-shadow .25s; }
+.ix-tilt::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.28), transparent 52%); }
+[data-tilt3d]:hover > .ix-tilt::after { opacity: 1; }
+figure { margin: 0; }
+figcaption { margin-top: 12px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
+.sc-viewer[open] .sc-stage { animation: ix-zoom .45s cubic-bezier(.2,.8,.2,1); transform-origin: var(--ox, 50%) var(--oy, 50%); }
+@keyframes ix-zoom { from { transform: scale(.25); opacity: 0; } to { transform: none; opacity: 1; } }
+.ix-low .ix-blob { animation: none; }
+@media (prefers-reduced-motion: reduce) { .ix-blob, .sc-viewer[open] .sc-stage { animation: none; } .ix-tilt { transform: none; } }

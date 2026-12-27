@@ -1,0 +1,68 @@
+/* Project 19 — History: digital exhibition */
+.p19 { --bg: #0a0e24; --fg: #f4ecde; --accent: #ff9b4a; --pn-accent: #ff9b4a; }
+.p19 .ix-bg { background: radial-gradient(ellipse at 50% 0%, #1a2253, #0a0e24 60%, #070a1a); }
+.p19 .ix-h1, .p19 .ix-h2 { font-family: "SC Poster", Impact, sans-serif; font-weight: 400; letter-spacing: .01em; text-transform: uppercase; line-height: 1; }
+.p19 .ix-h1 { font-size: clamp(76px, 11.5vw, 180px); }
+.p19-hero { position: relative; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: 3vw; min-height: calc(100svh - 72px); padding: 30px clamp(18px, 5vw, 74px) 60px; overflow: hidden; }
+.p19-ghost { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; text-align: center; white-space: nowrap; font: 400 17vw/.95 "SC Poster", Impact, sans-serif; color: transparent; -webkit-text-stroke: 1px rgba(244,236,222,.13); pointer-events: none; }
+.p19-copy { position: relative; z-index: 2; }
+.p19-btn { display: inline-block; margin-top: 26px; margin-right: 10px; padding: 13px 20px; border: 1px solid var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.p19-btn:hover { background: var(--accent); color: #0a0e24; }
+.p19-fan { position: relative; height: min(68svh, 620px); perspective: 1300px; }
+.p19-rig { position: absolute; inset: 0; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .4s ease-out; }
+.p19-rig div { position: absolute; left: 50%; top: 8%; width: 36%; max-width: 270px; margin-left: -18%; transform: translate3d(calc(var(--i) * 42%), calc(var(--i) * var(--i) * 3%), calc(var(--i) * var(--i) * -55px)) rotateY(calc(var(--i) * -17deg)) rotate(calc(var(--i) * 3deg)); z-index: calc(5 - var(--i) * var(--i)); }
+.p19-rig img { width: 100%; box-shadow: 0 34px 60px rgba(0,0,0,.6); }
+.p19-shape { position: absolute; border: 1px solid rgba(255,155,74,.6); }
+.p19-shape.a { width: 90px; height: 90px; border-radius: 50%; left: 4%; top: 6%; }
+.p19-shape.b { width: 60px; height: 60px; right: 6%; bottom: 8%; border-color: rgba(125,215,255,.6); transform: rotate(45deg); }
+.p19-feature { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 7vw; align-items: center; width: min(100% - 36px, 1100px); margin: 0 auto clamp(70px, 10vw, 150px); perspective: 1500px; }
+.p19-feature:nth-of-type(even) figure { order: 2; }
+.p19-feature img { width: 100%; }
+.p19-feature .ix-tilt { box-shadow: 0 50px 80px rgba(0,0,0,.6); }
+.p19-feature h3 { margin: 8px 0 16px; font: 400 clamp(30px, 4vw, 54px)/1.05 "SC Poster", Impact, sans-serif; text-transform: uppercase; }
+.p19-wall { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.6vw, 34px); width: min(100% - 36px, 1240px); margin: 0 auto; padding: 0; list-style: none; perspective: 1500px; }
+.p19-wall li { transform: rotateY(var(--ay, 0deg)) translateZ(var(--az, 0px)); transform-style: preserve-3d; }
+.p19-wall li:nth-child(5n+1) { --ay: 17deg; --az: -10px; }
+.p19-wall li:nth-child(5n+2) { --ay: 8deg; --az: -40px; margin-top: 30px; }
+.p19-wall li:nth-child(5n+3) { --az: -60px; }
+.p19-wall li:nth-child(5n+4) { --ay: -8deg; --az: -40px; margin-top: 30px; }
+.p19-wall li:nth-child(5n+5) { --ay: -17deg; --az: -10px; }
+.p19-wall img { width: 100%; aspect-ratio: 1177/1665; }
+.p19-wall .ix-tilt { box-shadow: 0 26px 40px rgba(0,0,0,.55); }
+.p19-wall li:hover { --az: 40px; z-index: 2; position: relative; }
+.p19-wall li { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.motion .p19-wall .p19-bob { animation: p19-bob 7s ease-in-out infinite alternate; }
+.motion .p19-wall li:nth-child(3n+2) .p19-bob { animation-delay: -2.3s; }
+.motion .p19-wall li:nth-child(3n) .p19-bob { animation-delay: -4.6s; }
+.ix-low.motion .p19-wall .p19-bob { animation: none; }
+@keyframes p19-bob { from { transform: translateY(-6px); } to { transform: translateY(8px); } }
+.p19-rail { padding: clamp(60px, 9vw, 110px) 0; }
+.p19-track { display: flex; gap: clamp(20px, 4vw, 60px); margin: 0; padding: 20px max(18px, calc(50vw - 230px)); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; }
+.p19-track li { flex: none; width: min(80vw, 460px, calc((100vh - 270px) * .707)); min-width: 220px; scroll-snap-align: center; }
+.p19-track img { width: 100%; aspect-ratio: 1177/1665; box-shadow: 0 30px 50px rgba(0,0,0,.55); }
+.p19-track figcaption { display: flex; justify-content: space-between; gap: 10px; opacity: .9; }
+.p19-track figcaption b { color: var(--accent); white-space: nowrap; }
+.p19-progress { width: min(100% - 36px, 520px); height: 2px; margin: 8px auto 0; background: rgba(244,236,222,.18); }
+.p19-progress i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.motion .p19-rail { padding: 0; }
+.motion .p19-pin { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+.motion .p19-pin .ix-head { margin-bottom: 6px; }
+.motion .p19-pin .ix-h2 { font-size: clamp(28px, 3.4vw, 48px); }
+.motion .p19-track { overflow: visible; scroll-snap-type: none; width: max-content; will-change: transform; }
+.motion .p19-track li { will-change: transform; }
+.p19-end { text-align: center; padding: clamp(80px, 12vw, 170px) 18px; perspective: 900px; }
+.p19-end blockquote { max-width: 18ch; margin: 0 auto; font: 400 clamp(36px, 6vw, 86px)/1.08 "SC Poster", Impact, sans-serif; text-transform: uppercase; }
+.sc-viewer header a { display: inline-grid; place-items: center; height: 44px; margin-right: auto; padding: 0 14px; border: 1px solid rgba(255,255,255,.25); font-size: 11px; font-weight: 700; letter-spacing: .12em; }
+@media (max-width: 900px) {
+  .p19-hero { grid-template-columns: minmax(0, 1fr); }
+  .p19-fan { height: 100vw; max-height: 560px; }
+  .p19-rig div { width: 42%; margin-left: -21%; transform: translate3d(calc(var(--i) * 36%), calc(var(--i) * var(--i) * 3%), calc(var(--i) * var(--i) * -55px)) rotateY(calc(var(--i) * -17deg)) rotate(calc(var(--i) * 3deg)); }
+  .p19-feature { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .p19-feature:nth-of-type(even) figure { order: 0; }
+  .p19-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .p19-wall li { margin-top: 0 !important; --az: 0px !important; }
+  .p19-wall li:nth-child(n) { --ay: 0deg; }
+  .p19-wall li:nth-child(3n+1) { --ay: 12deg; } .p19-wall li:nth-child(3n) { --ay: -12deg; }
+  .motion .p19-pin .ix-head p:not(.sc-kicker) { display: none; }
+}
+@media (max-width: 520px) { .p19-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } .p19-wall li:nth-child(n) { --ay: 0deg; } .p19-wall li:nth-child(odd) { --ay: 9deg; } .p19-wall li:nth-child(even) { --ay: -9deg; } }

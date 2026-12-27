@@ -1,0 +1,113 @@
+/* Project 15 — T-Shirt Design. Watermark: Nisarg Raval
+   Streetwear after dark: the artwork's own black, white and scarlet, with a condensed poster face. */
+.p15 { --bg: #0a0708; --fg: #f7f1ee; --accent: #ff2b2b; --red: #e30d16; --soft: rgba(247, 241, 238, .72); --line: rgba(247, 241, 238, .15); }
+html.motion { scroll-behavior: smooth; }
+.p15 h1, .p15 h2 { font-family: "SC Poster", Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1.02; letter-spacing: .01em; }
+.p15 h2 { margin: 10px 0 12px; font-size: clamp(34px, 5.6vw, 80px); }
+.p15 figure { margin: 0; }
+.p15 .sc-zoom img { width: 100%; }
+.p15 .project-nav { margin-top: 0; }
+.p15-wrap { width: min(100% - 36px, 1100px); margin: 0 auto; }
+.p15-title { text-align: center; }
+.p15-title > p:last-child:not(.sc-kicker) { max-width: 52ch; margin-inline: auto; color: var(--soft); }
+.p15-ghost { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; font: 400 clamp(110px, 27vw, 430px)/1 "SC Poster", Impact, sans-serif; color: transparent; -webkit-text-stroke: 1.5px rgba(227, 13, 22, .32); white-space: nowrap; pointer-events: none; user-select: none; }
+
+.p15-hero { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 30px; min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); padding: 40px clamp(18px, 6vw, 96px) 60px; overflow: hidden; }
+.p15-hero > .p15-ghost { top: 74%; }
+.p15-glow { position: absolute; inset: 0; background: radial-gradient(ellipse 45% 55% at 72% 50%, rgba(227, 13, 22, .55), transparent 70%); pointer-events: none; }
+.p15-herocopy, .p15-rack { position: relative; z-index: 1; }
+.p15 h1 { margin: 14px 0 18px; font-size: clamp(64px, 10vw, 164px); line-height: .98; }
+.p15 h1 span { display: block; }
+.p15 h1 span + span { color: var(--red); }
+.p15-herocopy > p:not(.sc-kicker) { max-width: 44ch; font-size: 17px; color: var(--soft); }
+.p15-rack { justify-self: center; width: min(100%, 600px, 100vh - 150px); perspective: 1200px; }
+.p15-rig { transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .25s ease-out; }
+.p15-rig img { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .35)) drop-shadow(0 50px 40px #000); }
+.p15-floor { width: 62%; height: 26px; margin: 6px auto 0; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .85), transparent); }
+
+/* reference → mark → symbol */
+.p15-turn { border-block: 1px solid var(--line); padding: 90px 18px; background: #000; }
+.p15-forms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 30px; max-width: 900px; margin: 40px auto 0; padding: 0; list-style: none; }
+.p15-form figure { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.p15-form .sc-zoom { width: min(100%, 250px); }
+.p15-form figcaption { text-align: center; color: var(--soft); font-size: 13px; }
+.p15-form figcaption b { display: block; color: var(--accent); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; }
+.p15-meter { display: none; }
+.p15.pin .p15-turn { height: 320vh; padding: 0; }
+.p15.pin .p15-turnpin { position: sticky; top: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; height: 100svh; overflow: hidden; }
+.p15.pin .p15-forms { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; margin-top: 12px; perspective: 1400px; }
+.p15.pin .p15-form { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateZ(-380px) rotateY(-60deg); transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .45s, visibility 0s .7s; }
+.p15.pin .p15-form.past { transform: translateZ(220px) rotateY(50deg); }
+.p15.pin .p15-form.on { opacity: 1; visibility: visible; transform: none; transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .45s; }
+.p15.pin .p15-form .sc-zoom { width: min(70vw, 340px, 46vh); }
+.p15.pin .p15-form:nth-child(1) .sc-zoom { width: min(60vw, 300px, 36vh); }
+.p15.pin .p15-meter { display: block; width: 220px; height: 3px; margin-top: 30px; background: var(--line); }
+.p15-meter i { display: block; height: 100%; background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* the fifteen words */
+.p15-words { padding: 100px 0; background: radial-gradient(ellipse 60% 45% at 35% 60%, rgba(227, 13, 22, .16), transparent 70%), #0a0708; }
+.p15-anatomy { display: grid; grid-template-columns: minmax(0, 460px) minmax(0, 420px); justify-content: center; align-items: center; gap: clamp(26px, 6vw, 80px); margin-top: 40px; }
+.p15-specimen { position: relative; overflow: hidden; padding: 0; background: #000; box-shadow: 0 0 0 1px var(--line), 0 50px 70px -30px #000; }
+.p15-ring { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 2px solid var(--red); border-radius: 12px; box-shadow: 0 0 0 1000px rgba(0, 0, 0, .7), 0 0 26px var(--red); opacity: 0; pointer-events: none; transition: left .45s, top .45s, width .45s, height .45s, opacity .3s; }
+.p15-ring.on { opacity: 1; }
+.p15-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.p15-chips button { min-height: 46px; padding: 0 16px; border: 1px solid var(--line); background: none; cursor: pointer; font: 400 18px "SC Poster", Impact, sans-serif; letter-spacing: .06em; text-transform: uppercase; transition: background .2s, border-color .2s; }
+.p15-chips button:hover { border-color: var(--red); }
+.p15-chips button[aria-pressed="true"] { background: var(--red); border-color: var(--red); color: #fff; }
+
+/* the drawing, on paper */
+.p15-paper { padding: 100px 0; background: #ece6e1; color: #151011; }
+.p15-paper .sc-kicker { color: #b30910; }
+.p15-drawing { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: center; gap: clamp(26px, 6vw, 80px); }
+.p15-drawing .p15-title { text-align: left; }
+.p15-paper .p15-title > p:last-child:not(.sc-kicker) { margin-inline: 0; color: #4a3f41; }
+.p15-sheet { padding: 16px; background: #fff; box-shadow: 0 44px 60px -28px rgba(40, 10, 12, .6); rotate: 1.6deg; }
+
+/* process */
+.p15-process { padding: 100px 0; background: #120a0b; }
+.p15-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 34px; margin: 46px 0 0; padding: 0; list-style: none; perspective: 1300px; }
+.p15-step { position: relative; }
+.p15-step + .p15-step::before { content: "→"; position: absolute; left: -26px; top: 105px; color: var(--accent); font-size: 18px; }
+.p15-step figure { display: flex; flex-direction: column; gap: 14px; height: 100%; }
+.p15-step .sc-zoom { display: flex; align-items: center; justify-content: center; aspect-ratio: 2 / 3; padding: 14px; background: #000; border: 1px solid var(--line); }
+.p15-step figcaption { font-size: 13px; color: var(--soft); }
+.p15-step figcaption b { display: block; font: 400 30px "SC Poster", Impact, sans-serif; color: var(--red); }
+
+/* the garment */
+.p15-final { position: relative; padding: 100px 0; overflow: hidden; text-align: center; background: radial-gradient(ellipse 50% 34% at 50% 34%, rgba(227, 13, 22, .5), transparent 72%), #050304; }
+.p15-final > .p15-ghost { top: 32%; }
+.p15-final > .p15-wrap { position: relative; }
+.p15-product { width: min(100%, 560px); margin: 24px auto 0 !important; }
+.p15-product img { filter: drop-shadow(0 0 1px rgba(255, 255, 255, .35)) drop-shadow(0 50px 40px #000); }
+.p15-final figcaption { position: relative; z-index: 1; margin-top: 16px; font-size: 12px; color: var(--soft); }
+.p15-board { max-width: 900px; margin: 90px auto 0 !important; }
+.p15-board .sc-zoom { box-shadow: 0 40px 60px -30px #000; border: 1px solid var(--line); }
+
+/* viewer: keep small artwork from being blown up across the whole screen */
+.p15 .sc-viewer[open] { animation: p15-in .35s ease both; }
+.p15 .sc-viewer .sc-stage img { inset: 0; margin: auto; width: min(100% - 24px, 1400px); height: min(100% - 12px, 760px); }
+@keyframes p15-in { from { opacity: 0; } }
+
+@media (max-width: 860px) {
+  .p15-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 34px 18px 50px; text-align: center; }
+  .p15-herocopy > p { margin-inline: auto; } .p15 .sc-tags { justify-content: center; }
+  .p15-rack { width: min(100%, 460px); }
+  .p15-glow { background: radial-gradient(ellipse 80% 36% at 50% 76%, rgba(227, 13, 22, .55), transparent 70%); }
+  .p15-ghost { display: none; }
+  .p15-turn, .p15-words, .p15-paper, .p15-process, .p15-final { padding-block: 70px; }
+  .p15-forms { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .p15-form + .p15-form::before { content: "↓"; display: block; padding: 22px 0; text-align: center; color: var(--accent); font-size: 26px; }
+  .p15-anatomy, .p15-drawing { grid-template-columns: minmax(0, 1fr); }
+  .p15-specimen { width: min(100%, 420px); margin: 0 auto; }
+  .p15-chips { justify-content: center; gap: 8px; }
+  .p15-chips button { min-height: 44px; padding: 0 12px; font-size: 15px; }
+  .p15-drawing .p15-title { text-align: center; }
+  .p15-paper .p15-title > p:last-child:not(.sc-kicker) { margin-inline: auto; }
+  .p15-sheet { width: min(100%, 400px); margin: 0 auto !important; }
+  .p15-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 26px; }
+  .p15-step:nth-child(3)::before { display: none; }
+  .p15-step + .p15-step::before { left: -19px; top: 90px; }
+  .p15-board { margin-top: 60px !important; }
+}
+@media (min-width: 861px) and (max-height: 620px) { .p15.pin .p15-turnpin h2 { font-size: 40px; } .p15.pin .p15-form .sc-zoom { width: min(34vh, 260px); } .p15.pin .p15-form:nth-child(1) .sc-zoom { width: 26vh; } .p15.pin .p15-meter { margin-top: 14px; } }
+@media (prefers-reduced-motion: reduce) { .p15 .sc-viewer[open] { animation: none; } .p15-ring { transition: none; } }

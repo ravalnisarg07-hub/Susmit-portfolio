@@ -1,0 +1,79 @@
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: italic; font-weight: 600; font-display: swap; src: url("assets/fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); }
+@font-face { font-family: "Anton"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 400; font-display: swap; src: url("assets/fonts/manrope-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 500; font-display: swap; src: url("assets/fonts/manrope-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 600; font-display: swap; src: url("assets/fonts/manrope-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 700; font-display: swap; src: url("assets/fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+:root { --star-grad: linear-gradient(95deg, #fff1cf 0%, #ffd2a0 30%, #ffb8e2 62%, #b9c4ff 100%); --display: "Cormorant Garamond", Georgia, serif; --gold: #ffd9a6; }
+*, *::before, *::after { box-sizing: border-box; border-radius: 0; }
+html { background: #02030a; }
+body { margin: 0; min-height: 100vh; color: #f1efff; font-family: "Manrope", system-ui, sans-serif; background: transparent; --hue: #6a2cf0; }
+a { color: inherit; text-decoration: none; }
+/* ───────── Night sky: milky way + stars ───────── */
+.space { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: radial-gradient(ellipse 120% 90% at 50% 0%, #0b0a2a 0%, #05061a 48%, #02030a 100%); }
+.mw { position: absolute; left: -15%; top: -15%; width: 130%; height: 130%; background-size: cover; background-position: center; opacity: .95;
+  will-change: transform; animation: mw-drift 60s linear infinite alternate; }
+@keyframes mw-drift { from { transform: rotate(-2deg) scale(1.02) translate3d(-1.5%, 0, 0); } to { transform: rotate(2deg) scale(1.1) translate3d(1.5%, -1.5%, 0); } }
+#space { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* ───────── Cursor: a little star with a trailing ring and sparkles ───────── */
+@media (pointer: fine) {
+  html.has-cursor, html.has-cursor * { cursor: none !important; }
+}
+.cur-star, .cur-ring { position: fixed; z-index: 10000; left: 0; top: 0; pointer-events: none; opacity: 0; transition: opacity .3s; will-change: transform; }
+html.has-cursor .cur-star, html.has-cursor .cur-ring { opacity: 1; }
+.cur-star { width: 26px; height: 26px; margin: -13px 0 0 -13px; filter: drop-shadow(0 0 6px #ffe6a8) drop-shadow(0 0 14px #8fa4ff); transition: opacity .3s; }
+.cur-ring { width: 46px; height: 46px; margin: -23px 0 0 -23px; border: 1.5px solid rgba(190, 205, 255, .7); border-radius: 50% !important; transition: width .3s, height .3s, margin .3s, background .3s, border-color .3s, opacity .3s; }
+html.cur-hover .cur-ring { width: 74px; height: 74px; margin: -37px 0 0 -37px; background: rgba(130, 150, 255, .16); border-color: #fff; }
+.cur-star svg { display: block; transition: transform .25s; }
+html.cur-hover .cur-star svg { transform: scale(1.4); }
+html.cur-down .cur-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+#cursorFx { position: fixed; inset: 0; z-index: 9999; pointer-events: none; width: 100vw; height: 100vh; }
+
+/* 3D tilt cards */
+[data-tilt] { transform-style: preserve-3d; transition: transform .25s cubic-bezier(.2, .7, .2, 1); will-change: transform; }
+[data-tilt] .tilt-glare { border-radius: inherit !important; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s; mix-blend-mode: soft-light; z-index: 3; }
+[data-tilt]:hover .tilt-glare { opacity: 1; }
+
+
+.coll-header { position: sticky; top: 0; z-index: 30; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 16px clamp(18px, 4vw, 56px);
+  background: linear-gradient(180deg, rgba(8, 8, 32, .8), rgba(8, 8, 32, .35)); backdrop-filter: blur(10px); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.coll-back { color: var(--gold); transition: translate .25s; } .coll-back:hover { translate: -5px 0; }
+.coll-brand { color: #e6e2ff; font-size: 11px; }
+.coll-brand i { color: var(--gold); font-style: normal; padding: 0 4px; }
+.coll-main { width: min(calc(100% - 48px), 1240px); margin: 0 auto; padding: clamp(40px, 8vw, 100px) 0 80px; position: relative; }
+.coll-main::before { content: ""; position: absolute; z-index: -1; inset: -10% -10% auto -10%; height: 70%; pointer-events: none; filter: blur(40px);
+  background: radial-gradient(ellipse 50% 60% at 25% 40%, color-mix(in srgb, var(--hue) 45%, transparent), transparent 70%), radial-gradient(ellipse 40% 50% at 80% 30%, rgba(255, 150, 200, .16), transparent 70%); }
+.coll-kicker { margin: 0; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .26em; }
+h1 { margin: 14px 0 0; font: 600 clamp(52px, 9vw, 132px)/1 var(--display); letter-spacing: -.01em; color: transparent; background: var(--star-grad); -webkit-background-clip: text; background-clip: text; padding-bottom: .08em; }
+.coll-lead { max-width: 640px; margin: 14px 0 0; color: #d6d0ec; font: italic 600 clamp(20px, 2.2vw, 28px)/1.4 var(--display); }
+.coll-count { margin: 18px 0 0; color: #a99fc9; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.coll-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 22px; margin-top: 44px; perspective: 1200px; }
+.coll-card { position: relative; display: flex; flex-direction: column; padding: 14px 14px 20px; overflow: hidden; isolation: isolate;
+  border: 1px solid color-mix(in srgb, var(--hue) 50%, rgba(255, 255, 255, .25)); border-radius: 18px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--hue) 26%, rgba(20, 16, 56, .7)), rgba(14, 12, 40, .78) 70%); backdrop-filter: blur(8px);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .35); animation: coll-in .8s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--d) * 110ms + 150ms);
+  transition: border-color .3s, box-shadow .3s; }
+@keyframes coll-in { from { opacity: 0; transform: translateY(60px) rotateX(-14deg) scale(.94); } }
+.coll-card:hover { border-color: #fff; box-shadow: 0 22px 60px rgba(0, 0, 0, .45), 0 0 40px color-mix(in srgb, var(--hue) 70%, transparent); }
+.coll-img { display: block; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 12px; background: #0b0f26; }
+.coll-img img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2, .8, .2, 1); }
+.coll-card:hover .coll-img img { transform: scale(1.07); }
+.coll-num { position: absolute; top: 24px; left: 26px; padding: 4px 9px; border-radius: 999px; background: rgba(8, 8, 32, .65); backdrop-filter: blur(6px); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.coll-title { margin-top: 16px; font: 700 clamp(24px, 2.2vw, 31px)/1.1 var(--display); }
+.coll-cat { margin-top: 6px; color: #b9b0d6; font-size: 12px; }
+.coll-open { margin-top: 14px; color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+.coll-open i { font-style: normal; display: inline-block; transition: translate .3s; } .coll-card:hover .coll-open i { translate: 4px -4px; }
+.coll-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 70px; }
+.coll-nav a { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px; border: 1px solid rgba(255, 225, 190, .24); border-radius: 16px; background: rgba(20, 16, 56, .5); backdrop-filter: blur(8px); transition: border-color .3s, translate .3s; }
+.coll-nav a:last-child { text-align: right; }
+.coll-nav a:hover { border-color: var(--gold); translate: 0 -4px; }
+.coll-nav small { color: var(--gold); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.coll-nav span { font: 700 26px/1.1 var(--display); }
+@media (max-width: 620px) { .coll-brand { display: none; } .coll-nav { grid-template-columns: 1fr; } .coll-nav a:last-child { text-align: left; } }
+
+/* the blurred backdrop is deliberately larger than its frame; keep it from widening the page */
+html, body { overflow-x: clip; max-width: 100%; }

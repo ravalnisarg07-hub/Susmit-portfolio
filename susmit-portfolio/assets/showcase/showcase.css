@@ -1,0 +1,46 @@
+/* Shared shell for project pages 05, 06 and 09: header, progress bar, footer, fullscreen viewer.
+   Watermark: Nisarg Raval */
+@font-face { font-family: "SC Serif"; src: url("../fonts/cormorant-garamond-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "SC Serif"; src: url("../fonts/cormorant-garamond-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: "SC Poster"; src: url("../fonts/anton-latin-400-normal.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "SC Sans"; src: url("../fonts/manrope-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "SC Sans"; src: url("../fonts/manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; min-width: 320px; overflow-x: clip; background: var(--bg); color: var(--fg); font: 15px/1.65 "SC Sans", Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+main { display: block; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+h1, h2, h3 { text-wrap: balance; }
+.sc-bar { position: fixed; z-index: 60; inset: 0 0 auto; height: 3px; }
+.sc-bar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.sc-header { position: relative; z-index: 30; display: flex; min-height: 72px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 clamp(18px, 5vw, 74px); border-bottom: 1px solid color-mix(in srgb, var(--fg) 16%, transparent); font-size: 10px; font-weight: 700; letter-spacing: .15em; }
+.sc-header a { padding: 10px 0; }
+.sc-header span { color: var(--accent); }
+.sc-wrap { width: min(100% - 36px, 1180px); margin: 0 auto; }
+.sc-kicker { margin: 0; color: var(--accent); font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.sc-tags li { padding: 6px 11px; border: 1px solid color-mix(in srgb, var(--fg) 26%, transparent); font-size: 10px; font-weight: 700; letter-spacing: .08em; }
+.sc-zoom { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.sc-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 18px clamp(18px, 5vw, 74px) 24px; font-size: 9px; font-weight: 700; letter-spacing: .14em; opacity: .65; }
+.sc-footer p { margin: 0; }
+
+.sc-viewer { width: 100vw; max-width: 100vw; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(5, 5, 7, .97); color: #f4f1ea; overflow: hidden; }
+.sc-viewer::backdrop { background: rgba(0, 0, 0, .9); }
+.sc-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; grid-template-columns: minmax(0, 1fr); }
+.sc-viewer header { display: flex; justify-content: flex-end; gap: 6px; padding: 10px; }
+.sc-viewer button { min-width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .25); background: #141418; cursor: pointer; }
+.sc-stage { position: relative; min-height: 0; overflow: hidden; touch-action: none; cursor: zoom-in; }
+.sc-stage.zoomed { cursor: grab; }
+.sc-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; transform-origin: 50% 50%; user-select: none; -webkit-user-drag: none; }
+.sc-viewer footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px; }
+.sc-viewer footer p { margin: 0; text-align: center; font-size: 12px; }
+@media (max-width: 700px) {
+  .sc-header { min-height: 60px; font-size: 8px; letter-spacing: .12em; }
+}
+
+/* breathing room above the shared previous / next navigation */
+.project-nav { margin-top: 90px; }
+@media (max-width: 640px) { .project-nav { margin-top: 56px; } }

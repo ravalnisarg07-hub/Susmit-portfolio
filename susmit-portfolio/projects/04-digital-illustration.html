@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1208">
+  <title>Digital Illustration — Susmit S. Vaishnav</title>
+  <meta name="description" content="A still-life digital painting made in Photoshop, explored through composition, light, colour and surface.">
+  <script src="../assets/vendor/ssv-core.js"></script>
+  <link rel="stylesheet" href="../assets/showcase/project-nav.css">
+  <link rel="stylesheet" href="../assets/p04/p04.css">
+</head>
+<body class="p04" data-project-id="04-digital-illustration">
+  <div class="p04-bar" aria-hidden="true"><i id="bar"></i></div>
+  <canvas class="p04-dust" id="dust" aria-hidden="true"></canvas>
+  <header class="p04-header">
+    <a class="p04-back" href="../index.html#home"><span aria-hidden="true">←</span> ALL PROJECTS</a>
+    <a class="p04-brand" href="../index.html">SSV <i>·</i> SUSMIT S. VAISHNAV</a>
+  </header>
+
+  <main>
+    <div class="p04-track" id="track">
+      <section class="p04-stage" aria-labelledby="h1">
+        <div class="p04-herotext">
+          <p class="p04-eyebrow">PROJECT 04 / 19 &nbsp;·&nbsp; DIGITAL PAINTING &nbsp;·&nbsp; PHOTOSHOP</p>
+          <h1 id="h1">Digital <em>Illustration</em></h1>
+          <p class="p04-lede">A still life of a cream jug, a pear and red grapes, painted digitally in warm light.</p>
+        </div>
+        <div class="p04-scene" id="scene">
+          <div class="p04-spot" aria-hidden="true"></div>
+          <div class="p04-canvas" id="plane">
+            <div class="p04-matte" id="matte">
+              <img class="p04-final" id="final" src="../assets/p04/img/still-life.webp" alt="Digital still-life painting: a cream jug with red grapes spilling over its rim, a green pear leaning against it, on a wooden shelf against a warm brown wall" width="1600" height="1200">
+              <svg class="p04-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><rect id="lineRect" x="0.4" y="0.4" width="99.2" height="99.2" pathLength="1"/></svg>
+            </div>
+          </div>
+          <p class="p04-steplabel" id="steplabel" aria-live="polite">Opening night</p>
+        </div>
+        <div class="p04-sats" id="sats" aria-hidden="true">
+          <figure class="p04-sat s1" data-from="-1,-0.2,-520,28"><img src="../assets/p04/img/detail-grapes.webp" alt="" width="480" height="360"></figure>
+          <figure class="p04-sat s2" data-from="-1,0.6,-300,-24"><img src="../assets/p04/img/detail-pear.webp" alt="" width="480" height="360"></figure>
+          <figure class="p04-sat s3" data-from="1,-0.5,-480,-30"><img src="../assets/p04/img/detail-jug.webp" alt="" width="480" height="360"></figure>
+          <figure class="p04-sat s4" data-from="1,0.7,-260,22"><img src="../assets/p04/img/detail-tendril.webp" alt="" width="400" height="300"></figure>
+        </div>
+        <div class="p04-cue" aria-hidden="true"><span>SCROLL TO ENTER</span><i></i></div>
+      </section>
+    </div>
+
+    <section class="p04-chap" id="composition" aria-labelledby="c1">
+      <div class="p04-wrap p04-two">
+        <div class="p04-copy">
+          <p class="p04-kicker">01 &nbsp;/&nbsp; COMPOSITION</p>
+          <h2 id="c1">Three objects, one diagonal</h2>
+          <p>The jug stands tall on the right of centre, the pear leans in from the left and a loose bunch of grapes spills over the rim and onto the shelf. Lines of thirds and a golden spiral are drawn over the painting to show how the eye moves between them.</p>
+          <p class="p04-note">The overlay is a guide drawn in code, not part of the original file.</p>
+        </div>
+        <figure class="p04-frame" id="compFrame">
+          <img src="../assets/p04/img/still-life-960.webp" alt="" width="960" height="720" loading="lazy" aria-hidden="true">
+          <svg class="p04-svg" id="compSvg" viewBox="0 0 1600 1200" aria-hidden="true" preserveAspectRatio="none">
+            <g class="thirds"><path d="M533.3 0V1200M1066.7 0V1200M0 400H1600M0 800H1600"/></g>
+            <path class="spiral" id="spiral" d=""/>
+            <g class="pts"><circle cx="533.3" cy="400" r="9"/><circle cx="1066.7" cy="400" r="9"/><circle cx="533.3" cy="800" r="9"/><circle cx="1066.7" cy="800" r="9"/></g>
+          </svg>
+        </figure>
+      </div>
+    </section>
+
+    <section class="p04-chap p04-chap-light" id="light" aria-labelledby="c2">
+      <div class="p04-wrap p04-two p04-rev">
+        <figure class="p04-frame p04-lightframe" id="lightFrame">
+          <img src="../assets/p04/img/still-life-960.webp" alt="The still-life painting, lit by a movable light" width="960" height="720" loading="lazy">
+          <i class="p04-lightfx" id="lightfx" aria-hidden="true"></i>
+        </figure>
+        <div class="p04-copy">
+          <p class="p04-kicker">02 &nbsp;/&nbsp; LIGHT</p>
+          <h2 id="c2">Light from one side</h2>
+          <p>The brightest passages sit on the jug’s rim and body, on the pear and on the glints in the grapes. The wall behind falls away into darkness at the edges. Move the light to see how the painting reads when it is lit from somewhere else.</p>
+          <label class="p04-slide" for="lightRange"><span>LIGHT POSITION</span><input id="lightRange" type="range" min="0" max="100" value="62" aria-describedby="lightHelp"></label>
+          <p class="p04-note" id="lightHelp">This slider only lights the picture on screen. It does not change the painting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="p04-chap" id="colour" aria-labelledby="c3">
+      <div class="p04-wrap">
+        <p class="p04-kicker">03 &nbsp;/&nbsp; COLOUR</p>
+        <h2 id="c3">A warm, close palette</h2>
+        <p class="p04-lead">Brown and burnt orange fill the wall and shelf, so the cream jug, the olive pear and the red grapes stand out. These swatches were sampled from the finished painting.</p>
+        <ul class="p04-chips" id="chips">
+          <li><i style="--c:#673011"></i><b>Wall</b><span>#673011</span></li>
+          <li><i style="--c:#6f4c2c"></i><b>Shelf</b><span>#6F4C2C</span></li>
+          <li><i style="--c:#ebe3b2"></i><b>Jug</b><span>#EBE3B2</span></li>
+          <li><i style="--c:#615c1c"></i><b>Pear</b><span>#615C1C</span></li>
+          <li><i style="--c:#6d131c"></i><b>Grapes</b><span>#6D131C</span></li>
+          <li><i style="--c:#705b2c"></i><b>Stem</b><span>#705B2C</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="p04-chap p04-chap-surface" id="surface" aria-labelledby="c4">
+      <div class="p04-wrap p04-two">
+        <div class="p04-copy">
+          <p class="p04-kicker">04 &nbsp;/&nbsp; SURFACE</p>
+          <h2 id="c4">Look closer</h2>
+          <p>Glossy highlights on the grapes, the speckled skin of the pear, the soft edge of the jug’s rim and a curling tendril on the right. Move over the painting, or drag on a touch screen, to magnify it.</p>
+        </div>
+        <figure class="p04-loupe" id="loupe" tabindex="0" aria-label="Magnifier. Move the pointer or use the arrow keys over the painting to look closer.">
+          <img src="../assets/p04/img/still-life.webp" alt="The still-life painting, to be magnified" width="1600" height="1200" loading="lazy">
+          <i class="p04-lens" id="lens" aria-hidden="true"></i>
+        </figure>
+      </div>
+    </section>
+
+    <section class="p04-final-block" aria-labelledby="c5">
+      <div class="p04-wrap">
+        <p class="p04-kicker">THE PAINTING</p>
+        <h2 id="c5">Still life, finished</h2>
+        <figure class="p04-big"><img src="../assets/p04/img/still-life.webp" alt="The finished still-life digital painting" width="1600" height="1200" loading="lazy"></figure>
+      </div>
+    </section>
+
+    <nav class="project-nav" aria-label="Previous and next project">
+      <a href="03-digital-graphic-novel.html" rel="prev"><i aria-hidden="true">←</i><span><span class="pn-sr">Previous project: </span>Digital Illustrated Graphic Novel</span></a>
+      <a href="05-geometry-tessellations.html" rel="next"><span><span class="pn-sr">Next project: </span>Geometry &amp; Abstract Tessellations</span><i aria-hidden="true">→</i></a>
+    </nav>
+    <footer class="p04-footer"><p>SSV · SUSMIT S. VAISHNAV</p><p>© <span id="y">2026</span> DESIGN PORTFOLIO</p></footer>
+  </main>
+  <script src="../assets/p04/p04.js" defer></script>
+</body>
+</html>
