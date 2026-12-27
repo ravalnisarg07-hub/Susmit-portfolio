@@ -16,7 +16,7 @@
   var thumbBtns = [].slice.call(document.querySelectorAll('#thumbs button'));
   var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
   var lbPrev = document.getElementById('lbPrev'), lbNext = document.getElementById('lbNext'), lbClose = document.getElementById('lbClose');
-  var mqSingle = window.matchMedia('(max-width: 760px)'), mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var mqSingle = window.matchMedia('(max-width: 359px)'), mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var BEND = 11;                                    // degrees of curl added between neighbouring strips at mid-turn
   var single = mqSingle.matches, state = 0, target = 0, busy = false, sheets = [], lbN = 1, opener = null;
   var base, pagesEl, castL, castR, hitL, hitR, blkL, blkR;
@@ -79,7 +79,7 @@
     sh.t = t;
     sh.el.style.transform = 'translateZ(' + (rest + lift + (t > 0 && t < 1 ? 8 : 0)).toFixed(2) + 'px) rotateY(' + ang.toFixed(2) + 'deg)';
     sh.el.style.visibility = single && t >= 1 ? 'hidden' : 'visible';
-    sh.el.style.opacity = single ? (1 - clamp((t - .72) / .28, 0, 1)).toFixed(3) : 1;
+    sh.el.style.opacity = 1; // the leaf stays solid all the way over: it must turn, not dissolve into the next page
     for (var i = 0; i < 4; i++) {
       var s = sh.strips[i];
       if (i) s.st.style.transform = 'rotateY(' + bend.toFixed(2) + 'deg)';

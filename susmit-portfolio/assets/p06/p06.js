@@ -5,7 +5,7 @@
   var motion = window.SC.motion;
   var book = $('book'), cover = $('cover'), prev = $('prev'), next = $('next'), count = $('count'), dots = $('dots');
   var pages = [].slice.call($('pages').children);   /* 0 = title page, 1..13 = story pages */
-  var mq = matchMedia('(max-width: 760px)');
+  var mq = matchMedia('(max-width: 359px)');
   var single = mq.matches, at = 0, open = false, busy = false, timer = 0;
 
   /* a "view" is one page on phones, one spread on wider screens */
@@ -66,6 +66,10 @@
     if (single) {
       /* one page: the sheet lifts off the spine edge and away, or swings back down */
       front = face(right(fwd ? from : to), 'front'); leaf.appendChild(front);
+      /* the reverse of the sheet carries the neighbouring page, so the leaf stays solid all the way over */
+      var bi = fwd ? from - 1 : to + 1;
+      back = bi >= 0 && bi < pages.length ? face(pages[bi], 'back') : face(null, 'back');
+      leaf.appendChild(back);
       start = fwd ? 0 : -115; end = fwd ? -115 : 0;
       place(null, right(fwd ? to : from));
     } else {
@@ -79,7 +83,6 @@
     function paint() {
       leaf.style.transform = 'translateZ(1px) rotateY(' + state.r + 'deg)';
       leaf.style.setProperty('--shade', (Math.sin(Math.min(Math.abs(state.r), 180) * Math.PI / 180) * 0.8).toFixed(3));
-      if (single) leaf.style.opacity = Math.max(0, Math.min(1, (115 + state.r) / 40));
     }
     paint();
     gsap.to(state, { r: end, duration: single ? 0.65 : 1.05, ease: 'power2.inOut', onUpdate: paint, onComplete: function () {

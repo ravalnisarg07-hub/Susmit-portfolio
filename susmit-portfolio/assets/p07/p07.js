@@ -20,7 +20,15 @@
 
   // ---------- board: static helpers ----------
   var board = $('#board'), flip = $('#bflip'), turn = $('#bturn');
-  turn.addEventListener('click', function () { var on = flip.classList.toggle('turned'); turn.setAttribute('aria-pressed', on); turn.textContent = on ? 'Turn the board back' : 'Turn the board over'; $('#bcap').textContent = on ? 'From angles to alphabets' : 'Sixteen cards, one board'; });
+  var mobileBoardST = null;   // the phone board's ScrollTrigger; the button scrolls it so one timeline owns the flip
+  turn.addEventListener('click', function () {
+    if (mobileBoardST) {
+      var on0 = turn.getAttribute('aria-pressed') === 'true';
+      var y = on0 ? mobileBoardST.start : mobileBoardST.start + (mobileBoardST.end - mobileBoardST.start) * .86;
+      window.scrollTo({ top: y, behavior: S.reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    var on = flip.classList.toggle('turned'); turn.setAttribute('aria-pressed', on); turn.textContent = on ? 'Turn the board back' : 'Turn the board over'; $('#bcap').textContent = on ? 'From angles to alphabets' : 'Sixteen cards, one board'; });
   if (S.reduced) board.classList.add('p07-reducedx');
 
   if (!window.gsap || !window.ScrollTrigger) { board.classList.add('p07-static'); return; }
@@ -103,7 +111,7 @@
     return function () { gsap.set([front, flip, shadow], { clearProps: 'all' }); };
   });
 
-  mm.add('(max-width: 860px), (prefers-reduced-motion: reduce)', function () {
+  mm.add('(prefers-reduced-motion: reduce)', function () {
     board.classList.add('p07-static'); heroIn();
     if (!S.reduced) {
       $$('.s-card').forEach(function (card) {
@@ -111,6 +119,54 @@
       });
       gsap.from('#bscene', { y: 40, opacity: 0, duration: .9, scrollTrigger: { trigger: '#bscene', start: 'top 88%', once: true } });
     }
+  });
+
+  // phones with motion: the same scroll story as desktop, each card with its own entrance and the board pinned
+  mm.add('(max-width: 860px) and (prefers-reduced-motion: no-preference)', function () {
+    board.classList.add('p07-pinmode');
+    heroIn();
+    // phones: address-bar show/hide must not rebuild the scroll positions mid-scroll; refresh only once real layout changes
+    ST.config({ ignoreMobileResize: true });
+    var refreshST = function () { ST.refresh(); };
+    if (document.readyState === 'complete') refreshST(); else window.addEventListener('load', refreshST);
+    window.addEventListener('orientationchange', function () { setTimeout(refreshST, 350); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refreshST);
+    $$('.s-card img, .b-tile img').forEach(function (img) { if (!img.complete) img.addEventListener('load', refreshST, { once: true }); });
+    $$('.s-card').forEach(function (card, i) {
+      var el = $('.s-card3d', card), spans = $$('.s-h .w > span', card);
+      var from = Object.assign({}, presets[i]);
+      ['x', 'y', 'z'].forEach(function (k) { if (typeof from[k] === 'number') from[k] = from[k] * .45; });
+      var to = Object.assign({}, rest, { ease: 'power3.out' });
+      Object.keys(to).forEach(function (k) { if (k !== 'ease' && !(k in from)) delete to[k]; });
+      if (!('clipPath' in from)) { delete to.clipPath; }
+      var tl = gsap.timeline({ scrollTrigger: { trigger: card, start: 'top 92%', end: 'top 50%', scrub: .6 } });
+      tl.fromTo(el, from, to, 0);
+      tl.from(spans, { yPercent: 115, rotateZ: 4, stagger: .07, ease: 'power3.out' }, .08);
+      tl.from($('.s-p', card), { y: 24, opacity: 0, ease: 'power2.out' }, .28);
+    });
+
+    var tiles = $$('.b-tile'), front = $('#bfront'), flip2 = $('#bflip'), cap = $('#bcap'), shadow = $('#bshadow');
+    var rnd = function (n) { var s = Math.sin(n * 91.7) * 10000; return s - Math.floor(s); };
+    var vw = innerWidth, vh = innerHeight;
+    var tl = gsap.timeline({ defaults: { ease: 'power3.out' }, scrollTrigger: { trigger: board, start: 'top top', end: '+=2600', pin: '#pin', scrub: 1, anticipatePin: 1, onUpdate: function (self) {
+      var p = self.progress, on = p > .6;
+      cap.textContent = p < .06 ? 'Sixteen cards, one board' : p < .5 ? 'The cards fall into place' : p < .6 ? 'One board' : p < .86 ? 'Turning it over' : 'From angles to alphabets';
+      turn.setAttribute('aria-pressed', on); turn.textContent = on ? 'Turn the board back' : 'Turn the board over';
+    } } });
+    mobileBoardST = tl.scrollTrigger;
+    tl.from(tiles, {
+      x: function (i) { return (rnd(i + 1) - .5) * vw * .9; }, y: function (i) { return (rnd(i + 40) - .5) * vh * .7; },
+      z: function (i) { return -500 - rnd(i + 80) * 700; }, rotateY: function (i) { return (rnd(i + 3) - .5) * 200; }, rotateX: function (i) { return (rnd(i + 9) - .5) * 140; }, rotateZ: function (i) { return (rnd(i + 17) - .5) * 70; },
+      scale: .4, opacity: 0, duration: 2.2, stagger: { each: .26, from: 'start' }, ease: 'power3.out'
+    }, 0);
+    tl.fromTo(front, { gap: 10 }, { gap: 0, duration: 1.2, ease: 'power2.inOut' }, 5.2);
+    tl.to({}, { duration: 1.6 }, 6.4);
+    tl.to(flip2, { rotateY: 180, duration: 2.6, ease: 'power2.inOut' }, 8);
+    tl.to(flip2, { keyframes: [{ z: 120, duration: 1.3, ease: 'power1.out' }, { z: 0, duration: 1.3, ease: 'power1.in' }] }, 8);
+    tl.to(shadow, { scaleX: .55, opacity: .35, duration: 1.3, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 8);
+    tl.set(front, { visibility: 'hidden' }, 9.3);
+    tl.to({}, { duration: 2 }, 10.6);
+    return function () { mobileBoardST = null; board.classList.remove('p07-pinmode'); gsap.set([front, flip2, shadow], { clearProps: 'all' }); };
   });
 
   // docs: scroll-triggered reveals and the grid line drawing itself

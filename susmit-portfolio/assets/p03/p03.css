@@ -208,3 +208,15 @@ html { background: #3a2e24; }
 
 /* previous / next navigation colours */
 .project-nav { --pn-bg: var(--off); --pn-fg: var(--navy); --pn-accent: var(--navy); border-top: 6px solid var(--ink); }
+
+/* phone (single page): deeper perspective so each leaf visibly turns off a physical page, with the page edges showing */
+@media (max-width: 760px) {
+  .g3-book.single { perspective: 1300px; perspective-origin: 34% 44%; }
+  .g3-book.single .g3-blk.r { box-shadow: 2px 0 6px rgba(0, 0, 0, .35), inset -2px 0 3px rgba(0, 0, 0, .15); }
+}
+
+/* phones (360px and up): a real two-page spread, its height set by the screen width, with the spine at the centre */
+@media (min-width: 360px) and (max-width: 760px) {
+  .g3-js .g3-book:not(.single) { --ph: min(64vh, calc((100vw - 40px) / 1.4)); }
+  .g3-js .g3-bookstage { padding: 14px 6px 26px; }
+}

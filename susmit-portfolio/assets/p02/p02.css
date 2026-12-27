@@ -161,3 +161,12 @@ html { background: #bfe3f3; }
 
 /* previous / next navigation colours */
 .project-nav { --pn-bg: #fff; --pn-fg: var(--ink, #222); --pn-accent: var(--coral); }
+
+/* ───────── mobile storybook clarity: one large page per row, clean frame, full artwork (no cropping) ───────── */
+@media (max-width: 820px) {
+  .s02-chap { padding: 22px 0; }
+  .s02-pages { grid-template-columns: 1fr; gap: 22px; }
+  .s02-pages figure { padding: 8px; background: #fffdf6; border-radius: 6px; box-shadow: 0 10px 24px rgba(35, 33, 63, .22); }
+  .s02-pages img { display: block; width: 100%; height: auto; border-width: 3px; image-rendering: auto; }
+  .s02-pages figcaption { margin-top: 10px; font-size: 15px; line-height: 1.5; color: #3a3550; }
+}

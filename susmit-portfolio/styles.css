@@ -503,3 +503,10 @@ html.js .avatar { opacity: 0; }
 .hero-note { display: none !important; }
 /* the canvas is taller than the figure's box by PAD (headroom); JS offsets it so the figure is unchanged */
 .avatar canvas { position: absolute; left: 0; top: 0; }
+
+/* ───────── mobile hero (≤740px): one-line WELCOME, no orbit arrows ───────── */
+@media (max-width: 740px) {
+  .welcome-word { flex-wrap: nowrap; white-space: nowrap; font-size: clamp(44px, 16vw, 84px); line-height: .9; letter-spacing: .06em; padding-left: .06em; }
+  .welcome-word .wbr { display: none; }
+  .orbit-ui { display: none !important; }
+}

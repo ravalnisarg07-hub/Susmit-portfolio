@@ -105,13 +105,13 @@
     // ORBIT: its back passes behind the shoulders and its front across the torso, staying above both hands
     cx = W / 2;
     var span;
-    if (narrow) { span = W * 0.43; Rx = span * 0.9; Rz = Rx * 0.64; cy = T + ch * 0.39; }   // phones: deeper ellipse, so 19 covers separate vertically
+    if (narrow) { span = W * 0.46; Rx = span * 0.9; Rz = Rx * 0.64; cy = T + ch * 0.39; }   // phones: deeper ellipse, so 19 covers separate vertically
     else        { span = Math.min(W * 0.37, 720, H * 0.6); Rx = span * 0.88; Rz = Rx * 0.45; cy = H * 0.485; }
     M = Math.min(N, narrow ? 11 : 14); ROLL = narrow ? 0.05 : 0.11;
     palmL = { x: L + 0.097 * cw, y: T + 0.741 * ch };      // his open palms, from the figure's own geometry
     palmR = { x: L + 0.834 * cw, y: T + 0.628 * ch };
     chest = { x: L + 0.49 * cw, y: T + 0.37 * ch };
-    cardW = (narrow ? clamp(span * 0.43, 66, 150) : clamp(span * 0.33, 96, 240)) * 0.94; cardH = cardW * 0.667;
+    cardW = (narrow ? clamp(span * 0.56, 84, 150) : clamp(span * 0.33, 96, 240)) * 0.94; cardH = cardW * 0.667;
 
     [fxBack, fxFront].forEach(function (c) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); });
     bctx.setTransform(dpr, 0, 0, dpr, 0, 0); fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
