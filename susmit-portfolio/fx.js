@@ -1,3 +1,4 @@
+/* Watermark: Nisarg Raval */
 /* Night sky (milky way + twinkling stars), star cursor with sparkle trail, 3D tilt cards, magnetic buttons */
 (function () {
   "use strict";
@@ -159,9 +160,8 @@
   /* ───────── 3D tilt with moving glare, and magnetic buttons ───────── */
   function tilt() {
     if (reduce) return;
-    var els = document.querySelectorAll(".skill, .tool-card, .contact-link, .highlight, .about-portrait, .what-card, .coll-card");
+    var els = document.querySelectorAll(".tool-card, .contact-link, .highlight, .coll-card");
     [].forEach.call(els, function (el) {
-      if (el.classList.contains("what-card")) return;       // those already resize on hover
       el.setAttribute("data-tilt", "");
       var gl = document.createElement("i"); gl.className = "tilt-glare"; el.appendChild(gl);
       if (getComputedStyle(el).position === "static") el.style.position = "relative";

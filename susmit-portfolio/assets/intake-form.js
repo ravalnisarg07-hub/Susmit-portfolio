@@ -1,21 +1,16 @@
-/* Client Intake Form — validates, submits to Formspree with fetch, and reports the real outcome.
-   The form posts to Formspree, which delivers the email to the recipient configured in the Formspree dashboard. */
+/* Watermark: Nisarg Raval */
+/* Client Intake Form — validates, then opens WhatsApp with the details pre-filled.
+   Nothing is sent by this page: the visitor reviews the message in WhatsApp and presses Send. */
 (function () {
   'use strict';
 
+  var WHATSAPP_NUMBER = '919327460949';   // country code + number, digits only
+
   var form = document.getElementById('intakeForm');
-  if (!form || !window.fetch || !window.FormData) return;
+  if (!form) return;
 
-  var submitBtn = form.querySelector('.intake-submit');
-  var againBtn = form.querySelector('.intake-again');
-  var label = form.querySelector('.intake-label');
-  var busy = form.querySelector('.intake-busy');
   var status = form.querySelector('.intake-status');
-
-  var submitting = false;   // true while a request is in flight
-  var sent = false;         // true after Formspree confirms; locks the form until "Send another"
-  var TIMEOUT_MS = 25000;
-
+  var fallback = form.querySelector('.intake-fallback');
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   function digits(v) { return (v.match(/\d/g) || []).length; }
@@ -42,27 +37,14 @@
         return 'Please enter a valid phone number, or leave this blank.';
       }
       return '';
-    },
-    website_social: function (v) {
-      var t = v.trim();
-      if (!t) return '';                          // optional
-      if (/\s/.test(t)) return 'Please enter a link or handle without spaces.';
-      return '';
-    },
-    project_description: function (v) {
-      var t = v.trim();
-      if (!t) return 'Please describe your project.';
-      if (t.length < 10) return 'Please give a little more detail (at least 10 characters).';
-      return '';
     }
   };
 
   function fieldFor(name) { return form.elements.namedItem(name); }
-  function errorFor(name) { return document.getElementById('err-' + name); }
 
   function setFieldError(name, message) {
     var input = fieldFor(name);
-    var err = errorFor(name);
+    var err = document.getElementById('err-' + name);
     if (!input || !err) return;
     err.textContent = message;
     input.setAttribute('aria-invalid', message ? 'true' : 'false');
@@ -70,9 +52,7 @@
   }
 
   function validateField(name) {
-    var input = fieldFor(name);
-    if (!input || !rules[name]) return true;
-    var message = rules[name](input.value || '');
+    var message = rules[name](fieldFor(name).value || '');
     setFieldError(name, message);
     return !message;
   }
@@ -86,112 +66,49 @@
     return !firstBad;
   }
 
-  // Validate a field once the person leaves it, and again as they correct it.
-  Object.keys(rules).forEach(function (name) {
-    var input = fieldFor(name);
-    if (!input) return;
-    input.addEventListener('blur', function () { if (input.value) validateField(name); });
-    input.addEventListener('input', function () {
-      if (input.getAttribute('aria-invalid') === 'true') validateField(name);
-    });
-  });
-
   function setStatus(text, type) {
     status.textContent = text;
     status.className = 'intake-status' + (type ? ' is-' + type : '');
   }
 
-  function setBusy(on) {
-    submitting = on;
-    submitBtn.disabled = on || sent;
-    submitBtn.setAttribute('aria-busy', on ? 'true' : 'false');
-    label.hidden = on;
-    busy.hidden = !on;
+  function buildMessage() {
+    function value(name) { return fieldFor(name).value.trim() || 'Not provided'; }
+    return [
+      'Hello Susmit, I would like to discuss a project.',
+      '',
+      'Name: ' + value('name'),
+      'Company / Brand: ' + value('company_brand'),
+      'Email: ' + value('email'),
+      'Phone: ' + value('phone')
+    ].join('\n');
   }
 
-  function lockAfterSuccess() {
-    sent = true;
-    submitBtn.hidden = true;
-    againBtn.hidden = false;
-    form.classList.add('is-sent');
-    Array.prototype.forEach.call(form.elements, function (el) {
-      if (el.name && el.name !== '_gotcha') el.disabled = true;
+  // Validate a field once the person leaves it, and again as they correct it.
+  Object.keys(rules).forEach(function (name) {
+    var input = fieldFor(name);
+    input.addEventListener('blur', function () { if (input.value) validateField(name); });
+    input.addEventListener('input', function () {
+      if (input.getAttribute('aria-invalid') === 'true') validateField(name);
+      fallback.hidden = true;                     // an older link would carry the old details
+      setStatus('', '');
     });
-  }
-
-  function unlock() {
-    sent = false;
-    form.classList.remove('is-sent');
-    Array.prototype.forEach.call(form.elements, function (el) { el.disabled = false; });
-    submitBtn.hidden = false;
-    againBtn.hidden = true;
-    form.reset();
-    Object.keys(rules).forEach(function (name) { setFieldError(name, ''); });
-    setStatus('', '');
-    fieldFor('name').focus();
-  }
-
-  // Turn Formspree's error payload into a sentence the person can act on.
-  function messageFromResponse(res, data) {
-    if (data && Array.isArray(data.errors) && data.errors.length) {
-      var first = data.errors[0];
-      if (first && first.message) return 'Your response could not be submitted: ' + first.message + '. Please correct it and try again.';
-    }
-    if (res.status === 429) return 'Too many submissions were sent from this connection. Please wait a few minutes and try again.';
-    if (res.status === 403) return 'This form is not accepting submissions from this website right now. Please use the links above to contact me.';
-    if (res.status >= 500) return 'The form service is having trouble right now. Please try again in a few minutes.';
-    return 'Your response could not be submitted. Please check your details and try again.';
-  }
+  });
 
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (submitting || sent) return;                 // duplicate-submission guard
-
-    setStatus('', '');
+    fallback.hidden = true;
     if (!validateAll()) {
       setStatus('Please fix the highlighted fields and try again.', 'error');
       return;
     }
-
-    setBusy(true);
-    setStatus('Sending your intake…', 'pending');
-
-    var controller = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (controller) controller.abort(); }, TIMEOUT_MS);
-    var body = new FormData(form);
-
-    fetch(form.action, {
-      method: 'POST',
-      body: body,
-      headers: { 'Accept': 'application/json' },
-      signal: controller ? controller.signal : undefined
-    }).then(function (res) {
-      return res.json().catch(function () { return null; }).then(function (data) {
-        var failed = !res.ok || (data && (data.error || data.errors));
-        if (failed) {
-          var error = new Error('formspree');
-          error.message_for_user = messageFromResponse(res, data);
-          throw error;
-        }
-        // Formspree answered with a success status and no error payload: the submission is confirmed.
-        clearTimeout(timer);
-        setBusy(false);
-        lockAfterSuccess();
-        setStatus('Thank you! Your response has been submitted successfully.', 'success');
-        form.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      });
-    }).catch(function (err) {
-      clearTimeout(timer);
-      setBusy(false);
-      if (err && err.message_for_user) {
-        setStatus(err.message_for_user, 'error');
-      } else if (err && err.name === 'AbortError') {
-        setStatus('The request timed out. Please check your connection and try again.', 'error');
-      } else {
-        setStatus('Could not reach the form service. Please check your connection and try again.', 'error');
-      }
-    });
+    var url = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(buildMessage());
+    // opened directly inside the click, so pop-up blockers allow it
+    var win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    fallback.href = url;
+    fallback.hidden = false;
+    setStatus(win
+      ? 'WhatsApp is opening with your details filled in. Press Send there to deliver the message.'
+      : 'Your browser blocked the new tab. Use the link below, then press Send in WhatsApp.', 'success');
   });
-
-  againBtn.addEventListener('click', unlock);
 })();

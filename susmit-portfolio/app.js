@@ -1,3 +1,4 @@
+/* Watermark: Nisarg Raval */
 /* Susmit S. Vaishnav — portfolio home
  *
  * Story, in order:
@@ -554,14 +555,14 @@
     function take(i) { stopped = true; grid.classList.add("paused"); clearTimeout(timer); show(i); }
     var rowMode = function () { return window.innerWidth > 740; };
     var pend = -1, pendT = 0;
-    // Hover is decided from the pointer's position over FIXED equal slots, not from the panels that are
-    // resizing under the cursor — that feedback loop was what made it flicker.
+    // Hover follows the card under the pointer. The open card stays open while the pointer is anywhere inside it,
+    // so its labels can be reached, and a newly opened card always grows around the pointer (no flicker).
     grid.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || !rowMode()) return;
-      var r = grid.getBoundingClientRect();
-      var i = Math.max(0, Math.min(cs.length - 1, Math.floor((e.clientX - r.left) / r.width * cs.length)));
+      var i = cs.indexOf(e.target.closest ? e.target.closest(".what-card") : null);
+      if (i < 0) return;                                  // the gap between two cards
       if (i === cur) { pend = -1; clearTimeout(pendT); take(i); return; }
-      if (i !== pend) { pend = i; clearTimeout(pendT); pendT = setTimeout(function () { take(i); }, 90); }
+      if (i !== pend) { pend = i; clearTimeout(pendT); pendT = setTimeout(function () { pend = -1; take(i); }, 90); }
     });
     cs.forEach(function (c, i) {
       c.addEventListener("click", function () { take(i); });
